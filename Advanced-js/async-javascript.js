@@ -1,36 +1,95 @@
-function fetchData(url){
-    return new Promise((resolve,reject)=>{
-        const request = new XMLHttpRequest();
-
-    request.addEventListener("readystatechange",()=>{
-    if(request.readyState === 4 && request.status === 200){
-        const data = JSON.parse(request.responseText)
-        resolve(data)
+async function getdata() {
+    try{
+    const res = await fetch("https://jsonplaceholder.typicode.com/users")
+    
+    if(!res.ok){
+        throw new Error("could not find the resource")
     }
-    else if(request.readyState === 4){
-        reject("Could not found the resoruce!")
+    
+    const data = await res.json()
+    console.log(data);    
     }
-    });
+    catch(error){
+        console.log(Error);
+    }
+}
 
-    request.open("GET",url)
-    request.send()
-    })
-};
 
-fetchData("https://jsonplaceholder.typicode.com/users/1")
-.then((data)=> {
-    console.log(data)
-    return fetchData("https://jsonplaceholder.typicode.com/users/2")
-    .then((data)=>{
-        console.log(data);
-        return fetchData("https://jsonplaceholder.typicode.com/users/3")
-    .then((data)=>{
-        console.log(data);
+getdata()
+// async function getdata() {
+//     const res = await fetch("https://jsonplaceholder.typicode.com/users/1")
+//     const data = await res.json()
+
+//     const res2 = await fetch("https://jsonplaceholder.typicode.com/users/2")
+//     const data2 = await res2.json()
+
+//     console.log(data);
+//     console.log(data2);
+    
+// }
+
+
+// getdata()
+
+
+
+
+
+
+
+
+// -------------------------------------------------------
+// fetch("https://jsonplaceholder.typicode.com/userss")
+// .then((response)=>{
+//     if(!response.ok){
+//         throw new Error
+//     } 
+//     else {
+//         return response.json()   
+//     }
+// })
+// .then((data)=>{
+//     console.log(data);
         
-    })
-    })
-})
-.catch((err)=>{console.log(err)})
+// })
+// .catch((err)=>{
+//     console.log(err);
+// })
+
+
+// function fetchData(url){
+//     return new Promise((resolve,reject)=>{
+//         const request = new XMLHttpRequest();
+
+//     request.addEventListener("readystatechange",()=>{
+//     if(request.readyState === 4 && request.status === 200){
+//         const data = JSON.parse(request.responseText)
+//         resolve(data)
+//     }
+//     else if(request.readyState === 4){
+//         reject("Could not found the resoruce!")
+//     }
+//     });
+
+//     request.open("GET",url)
+//     request.send()
+//     })
+// };
+
+// fetchData("https://jsonplaceholder.typicode.com/users/1")
+// .then((data)=> {
+//     console.log(data)
+//     return fetchData("https://jsonplaceholder.typicode.com/users/2")
+//     .then((data)=>{
+//         console.log(data);
+//         return fetchData("https://jsonplaceholder.typicode.com/users/3")
+//     .then((data)=>{
+//         console.log(data);
+        
+//     })
+//     })
+// })
+// .catch((err)=>{console.log(err)})
 
 // -------------------------------------------------------------------
 
